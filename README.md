@@ -15,8 +15,27 @@ Browser → Caddy (TLS :2443) → Nginx (static + /api proxy) → FastAPI → Po
 - CI: hadolint, full-stack smoke test, image publish to GHCR
 
 ## Quick start
+```bash
 cp .env.example .env   # fill in values
+```
+
+```bash
 docker compose up -d --wait
+```
+
+```bash
+docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
+```
+
+```bash
+scp username@ip:/your/file/directory/caddy-root.crt C:\Users\<YourUsername>\Documents\
+```
+
+```bash
+Import-Certificate -FilePath .\caddy-root.crt -CertStoreLocation Cert:\LocalMachine\Root
+```
+After this restart your browser.
+
 
 ## Lessons learned
 - Resolved the issue with 8000 and 8080 port dismatch in Nginx and uvicorn. 
