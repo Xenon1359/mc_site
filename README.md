@@ -16,7 +16,13 @@ Browser → Caddy (TLS :2443) → Nginx (static + /api proxy) → FastAPI → Po
 
 ## Quick start
 ```bash
-cp .env.example .env   # fill in values
+git clone https://github.com/Xenon1359/mc_site
+```
+
+```bash
+cp .env.example .env
+
+# fill in values in .env
 ```
 
 ```bash
@@ -27,12 +33,14 @@ docker compose up -d --wait
 docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
 ```
 
+
+On your host device:
 ```bash
 scp username@ip:/your/file/directory/caddy-root.crt C:\Users\<YourUsername>\Documents\
 ```
 
 ```bash
-Import-Certificate -FilePath .\caddy-root.crt -CertStoreLocation Cert:\LocalMachine\Root
+Import-Certificate -FilePath C:\Users\<YourUsername>\Documents\caddy-root.crt -CertStoreLocation Cert:\LocalMachine\Root
 ```
 After this restart your browser.
 
