@@ -1,0 +1,10 @@
+{
+    default_sni {$SITE_ADDRESS}
+}
+
+
+https://{$SITE_ADDRESS} {
+    tls internal
+    reverse_proxy web:80
+    encode gzip
+}
