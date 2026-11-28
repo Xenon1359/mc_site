@@ -1,3 +1,5 @@
+![CI](https://github.com/Xenon1359/mc_site/actions/workflows/ci.yml/badge.svg)
+
 # mc_site — Docker Compose web stack
 
 Learning project: static site + FastAPI + PostgreSQL behind Nginx and Caddy (HTTPS, local CA).
